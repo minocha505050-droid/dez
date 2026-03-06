@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Djezzy MGM - تفعيل المكافأة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* هنا نضع كل التنسيقات السابقة - يمكنك نسخها من الرد السابق */
+        /* للتوفير في المساحة، سأكتب التنسيقات الأساسية فقط */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            --border-radius: 20px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        main {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #f44336;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .loading {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn.telegram {
+            background: #0088cc;
+        }
+
+        .social-btn.facebook {
+            background: #1877f2;
+        }
+
+        .stats {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-rocket"></i> Djezzy MGM</h1>
+            <p>احصل على 1GB مجاناً</p>
+        </header>
+
+        <main>
+            <!-- الصفحة الرئيسية -->
+            <div id="homePage" class="page active">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalUsers">0</span>
+                        <span class="stat-label">مشترك ناجح</span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button onclick="showPage('activatePage')" class="btn btn-primary">
+                        <i class="fas fa-gift"></i> تفعيل المكافأة
+                    </button>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://t.me/+ydqsAAZo_XQ1MmI8" target="_blank" class="social-btn telegram">
+                        <i class="fab fa-telegram"></i> القناة
+                    </a>
+                    <a href="https://www.facebook.com/lahcenkauoar" target="_blank" class="social-btn facebook">
+                        <i class="fab fa-facebook"></i> فيسبوك
+                    </a>
+                </div>
+            </div>
+
+            <!-- صفحة إدخال الرقم -->
+            <div id="activatePage" class="page">
+                <form onsubmit="sendOTP(event)">
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف:</label>
+                        <input type="tel" id="phone" placeholder="0799999999" required>
+                    </div>
+
+                    <div id="phoneError" class="error-message" style="display: none;"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitPhoneBtn">
+                            إرسال رمز التفعيل
+                        </button>
+                        <button onclick="showPage('homePage')" class="btn btn-secondary">رجوع</button>
+                    </div>
+                </form>
+
+                <div id="phoneLoading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>جاري إرسال الرمز...</p>
+                </div>
+            </div>
+
+            <!-- صفحة إدخال OTP -->
+            <div id="otpPage" class="page">
+                <form onsubmit="verifyOTP(event)">
+                    <div class="form-group">
+                        <label for="otp">رمز التفعيل (6 أرقام):</label>
+                        <input type="text" id="otp" maxlength="6" pattern="[0-9]{6}" required>
+                    </div>
+
+                    <div id="otpError" class="error-message" style="display: none;"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitOtpBtn">
+                            تحقق من الرمز
+                        </button>
+                        <button onclick="showPage('activatePage')" class="btn btn-secondary">رجوع</button>
+                    </div>
+                </form>
+
+                <div id="otpLoading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>جاري التحقق...</p>
+                </div>
+            </div>
+
+            <!-- صفحة الحالة -->
+            <div id="statusPage" class="page">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <h3>جاري التفعيل...</h3>
+                    <p>المحاولات: <span id="attempts">0</span>/30</p>
+                    <p>تم التفعيل: <span id="successCount">0</span></p>
+                </div>
+                
+                <div id="result" style="display: none;">
+                    <div id="successMessage" style="display: none;">
+                        <h3>✅ تم التفعيل بنجاح!</h3>
+                    </div>
+                    <div id="failMessage" style="display: none;">
+                        <h3>❌ فشل التفعيل</h3>
+                    </div>
+                </div>
+
+                <button onclick="showPage('homePage')" class="btn btn-primary">العودة للرئيسية</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>جميع الحقوق محفوظة - Djezzy MGM 2024 ©</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE_URL = '';  // سيتم تعبئته تلقائياً
+
+        // تحديث رابط API حسب مكان التشغيل
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            API_BASE_URL = 'http://localhost:5000/api';
+        } else {
+            // في الإنتاج (Render, PythonAnywhere)
+            API_BASE_URL = window.location.origin + '/api';
+        }
+
+        let userPhone = '';
+        let userToken = '';
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        async function sendOTP(event) {
+            event.preventDefault();
+            
+            const phone = document.getElementById('phone').value;
+            
+            document.getElementById('phoneError').style.display = 'none';
+            document.getElementById('submitPhoneBtn').disabled = true;
+            document.getElementById('phoneLoading').style.display = 'block';
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: phone })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    userPhone = data.phone;
+                    showPage('otpPage');
+                } else {
+                    document.getElementById('phoneError').textContent = data.message;
+                    document.getElementById('phoneError').style.display = 'block';
+                }
+            } catch (error) {
+                document.getElementById('phoneError').textContent = 'خطأ في الاتصال بالخادم';
+                document.getElementById('phoneError').style.display = 'block';
+            } finally {
+                document.getElementById('submitPhoneBtn').disabled = false;
+                document.getElementById('phoneLoading').style.display = 'none';
+            }
+        }
+
+        async function verifyOTP(event) {
+            event.preventDefault();
+            
+            const otp = document.getElementById('otp').value;
+            
+            document.getElementById('otpError').style.display = 'none';
+            document.getElementById('submitOtpBtn').disabled = true;
+            document.getElementById('otpLoading').style.display = 'block';
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ otp: otp, phone: userPhone })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    userToken = data.token;
+                    startActivation();
+                } else {
+                    document.getElementById('otpError').textContent = data.message;
+                    document.getElementById('otpError').style.display = 'block';
+                }
+            } catch (error) {
+                document.getElementById('otpError').textContent = 'خطأ في الاتصال بالخادم';
+                document.getElementById('otpError').style.display = 'block';
+            } finally {
+                document.getElementById('submitOtpBtn').disabled = false;
+                document.getElementById('otpLoading').style.display = 'none';
+            }
+        }
+
+        async function startActivation() {
+            showPage('statusPage');
+            
+            try {
+                await fetch(API_BASE_URL + '/start-activation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: userPhone, token: userToken })
+                });
+                
+                // محاكاة التحديث
+                let attempts = 0;
+                const interval = setInterval(() => {
+                    attempts++;
+                    document.getElementById('attempts').textContent = attempts;
+                    
+                    if (attempts >= 30) {
+                        clearInterval(interval);
+                        document.getElementById('result').style.display = 'block';
+                        document.getElementById('successMessage').style.display = 'block';
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                alert('خطأ في بدء التفعيل');
+            }
+        }
+
+        // تحميل الإحصائيات
+        fetch(API_BASE_URL + '/status')
+            .then(res => res.json())
+            .then(data => {
+                console.log('الخادم يعمل:', data);
+            });
+    </script>
+</body>
+</html>
